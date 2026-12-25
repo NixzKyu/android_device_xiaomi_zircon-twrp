@@ -1,0 +1,27 @@
+# Fstab
+ro.postinstall.fstab.prefix=/system
+
+# USB / MTP
+ro.sys.usb.storage.type=mtp
+
+# Crypto / FBE
+ro.crypto.volume.filenames_mode=aes-256-cts
+
+# Platform
+ro.vendor.mediatek.platform=MT6886
+ro.hardware=mt6886
+
+# Dynamic partitions
+ro.boot.dynamic_partitions=true
+
+# TWRP / Build identity
+ro.twrp.device=zircon
+ro.twrp.maintainer=NixzKyu
+ro.twrp.version=3.7.1
+ro.twrp.build.target=vendorboot
+ro.twrp.build.variant=A13-A16
+ro.twrp.build.maintainer=NixzKyu
+ro.twrp.build.credit=NixzKyu
+
+# Timezone (global default)
+persist.sys.timezone=UTC
