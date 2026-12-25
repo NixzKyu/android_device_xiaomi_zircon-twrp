@@ -150,7 +150,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -c "import lz4.block" 2>/dev/null || python3 -m pip install --user lz4
           IMG="$HOME/twrp/out/target/product/zircon/vendor_boot.img"
           test -f "$IMG"
 
@@ -159,52 +158,13 @@ jobs:
           OUT="$GITHUB_WORKSPACE/release_out"
           mkdir -p "$OUT"
 
-          # Enforcing (default image)
-          cp "$IMG" "$OUT/${NAME}-Enforcing-vendor_boot.img"
+          ENF="$OUT/${NAME}-Enforcing-vendor_boot.img"
+          PERM="$OUT/${NAME}-Permissive-vendor_boot.img"
 
-          # Permissive (patch cmdline in vendor_boot header via magiskboot)
-          curl -fsSL -o /usr/local/bin/magiskboot \
-            https://raw.githubusercontent.com/topjohnwu/magisk-files/master/magiskboot
-          chmod +x /usr/local/bin/magiskboot || true
-
-          WORK="$(mktemp -d)"
-          cp "$IMG" "$WORK/vendor_boot.img"
-          cd "$WORK"
-          if magiskboot unpack -h vendor_boot.img >/dev/null 2>&1; then
-            # Patch cmdline: add androidboot.selinux=permissive (best-effort)
-            if [ -f header ]; then
-              python3 - <<'PY'
-          import sys
-          p='header'
-          b=bytearray(open(p,'rb').read())
-          old=b'bootopt=64S3,32N2,64N2'
-          new=b'bootopt=64S3,32N2,64N2 androidboot.selinux=permissive'
-          if old in b and len(new) < 2048:
-              b=b.replace(old,new)
-              open(p,'wb').write(b)
-              print('cmdline patched')
-          else:
-              print('cmdline patch skipped')
-          PY
-              magiskboot repack vendor_boot.img >/dev/null 2>&1 || true
-              OUTIMG=""
-              for cand in new-boot.img vendor_boot.img.new; do
-                [ -f "$cand" ] && OUTIMG="$cand" && break
-              done
-              if [ -n "$OUTIMG" ]; then
-                cp "$OUTIMG" "$OUT/${NAME}-Permissive-vendor_boot.img"
-              else
-                cp "$IMG" "$OUT/${NAME}-Permissive-vendor_boot.img"
-                echo "WARN: repack failed, permissive artifact is fallback copy"
-              fi
-            else
-              cp "$IMG" "$OUT/${NAME}-Permissive-vendor_boot.img"
-              echo "WARN: no header found, permissive artifact is fallback copy"
-            fi
-          else
-            cp "$IMG" "$OUT/${NAME}-Permissive-vendor_boot.img"
-            echo "WARN: magiskboot unpack failed, permissive artifact is fallback copy"
-          fi
+          python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" \
+            "$IMG" "$ENF" "$PERM" \
+            "bootopt=64S3,32N2,64N2" \
+            "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
 
           cd "$OUT"
           sha256sum ./*.img > sha256sums.txt
