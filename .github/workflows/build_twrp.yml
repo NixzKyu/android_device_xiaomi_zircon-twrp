@@ -163,10 +163,7 @@ jobs:
           ENF="$OUT/${BASE}-Enforcing-${DATE}.img"
           PERM="$OUT/${BASE}-Permissive-${DATE}.img"
 
-          python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" \
-            "$IMG" "$ENF" "$PERM" \
-            "bootopt=64S3,32N2,64N2" \
-            "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
+          python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" "$IMG" "$ENF" "$PERM" "bootopt=64S3,32N2,64N2" "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
 
           cd "$OUT"
           sha256sum ./*.img > sha256sums.txt
@@ -175,14 +172,14 @@ jobs:
           echo "----"
           cat sha256sums.txt
 
-          echo "enforcing_name=${NAME}-Enforcing-vendor_boot.img" >> "$GITHUB_OUTPUT"
-          echo "permissive_name=${NAME}-Permissive-vendor_boot.img" >> "$GITHUB_OUTPUT"
+          echo "enforcing_name=${BASE}-Enforcing-${DATE}.img" >> "$GITHUB_OUTPUT"
+          echo "permissive_name=${BASE}-Permissive-${DATE}.img" >> "$GITHUB_OUTPUT"
 
       - name: Upload Enforcing Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.artifacts.outputs.enforcing_name }}
-          path: release_out/*Enforcing-vendor_boot.img
+          path: release_out/*Enforcing-*.img
           if-no-files-found: error
           compression-level: 0
 
@@ -190,7 +187,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.artifacts.outputs.permissive_name }}
-          path: release_out/*Permissive-vendor_boot.img
+          path: release_out/*Permissive-*.img
           if-no-files-found: error
           compression-level: 0
 
