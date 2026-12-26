@@ -170,7 +170,7 @@ TARGET_USES_MKE2FS := true
 TW_INCLUDE_FUSE_EXFAT := true
 
 # Version / Build Info
-TW_DEVICE_VERSION := TWRP_3.7.1-Unofficial
+TW_DEVICE_VERSION := 3.7.1-Unofficial
 TW_MAINTAINER := NixzKyu
 BUILD_MAINTAINER := NixzKyu
 DEVICE_MAINTAINER := NixzKyu

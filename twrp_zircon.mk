@@ -27,7 +27,7 @@ $(call inherit-product, device/xiaomi/zircon/device.mk)
 PRODUCT_DEVICE := zircon
 PRODUCT_NAME := twrp_zircon
 PRODUCT_BRAND := Redmi
-PRODUCT_MODEL := Redmi Note 13 Pro+
+PRODUCT_MODEL := Redmi Note 13 Pro+ 5G
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_RELEASE_NAME := zircon
 

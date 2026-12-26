@@ -19,7 +19,7 @@ ro.twrp.device=zircon
 ro.twrp.maintainer=NixzKyu
 ro.twrp.version=3.7.1
 ro.twrp.build.target=vendorboot
-ro.twrp.build.variant=A13-A16
+# ro.twrp.build.variant=universal
 ro.twrp.build.maintainer=NixzKyu
 ro.twrp.build.credit=NixzKyu
 

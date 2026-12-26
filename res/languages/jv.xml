@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+s<?xml version="1.0"?>
 
 <language>
 	<display>Basa Jawa</display>
@@ -317,6 +317,7 @@
 		<string name="settings_gen_s_hdr">Umum</string>
 		<string name="settings_gen_btn">Umum</string>
 		<string name="use_rmrf_chk">Gunakake rm -rf timbang format</string>
+		<string name="auto_reflashtwrp_chk">Otomatis masang maneh TWRP sawise masang ROM</string>
 		<string name="use24clock_chk">Gunakake format 24 jam</string>
 		<string name="rev_navbar_chk">Balik tata letak tombol navigasi</string>
 		<string name="simact_chk">Simulasi aksi kanggo ngetes tema</string>
@@ -324,7 +325,7 @@
 		<string name="ctr_navbar_rdo">Tombol navigasi tengah</string>
 		<string name="lft_navbar_rdo">Tombol navigasi neng kiwa</string>
 		<string name="rht_navbar_rdo">Tombol navigasi neng tengen</string>
-		<string name="restore_standars_btn">Reset</string>
+		<string name="restore_defaults_btn">Pulihake standar</string>
 		<string name="settings_tz_btn">Zona Wektu</string>
 		<string name="settings_screen_btn">Tampilan</string>
 		<string name="settings_screen_bright_btn">Padhang</string>
@@ -491,9 +492,16 @@
 		<string name="install_complete">Instal rampung.</string>
 		<string name="unpack_error">Kesalahan membongkar image.</string>
 		<string name="repack_error">Kesalahan mengemas image.</string>
+		<string name="modified_ramdisk_error">File ramdisk wis diowahi, ora bisa nggawe ramdisk kanggo dipasang; jalankan fastboot boot twrp banjur coba pilihan iki maneh utawa gunakake pilihan Instal Recovery Ramdisk.</string>
+		<string name="create_ramdisk_error">gagal nggawe ramdisk kanggo dipasang.</string>
 		<string name="unpacking_image">Membongkar {1}...</string>
 		<string name="repacking_image">Mengemas {1}...</string>
 		<string name="repack_image_hdr">Pilih Image</string>
+		<string name="repack_overwrite_warning">Yen piranti sadurunge wis ana root, root kasebut bakal ditimpa lan kudu dipasang maneh.</string>
+		<string name="reflash_twrp">Pasang TWRP Saiki</string>
+		<string name="reflash_twrp_confirm">Pasang TWRP Saiki?</string>
+		<string name="reflashing_twrp">Masang TWRP...</string>
+		<string name="reflash_twrp_complete">Rampung masang TWRP</string>
 		<string name="fix_recovery_loop">Dandani recovery bootloop</string>
 		<string name="fix_recovery_loop_confirm">Dandani recovery bootloop?</string>
 		<string name="fixing_recovery_loop">Memperbaiki recovery bootloop...</string>
@@ -715,7 +723,9 @@
 		<string name="twrp_adbbu_option">--opsi twrp diperlukan untuk mengaktifkan twrp adb backup</string>
 		<string name="partition_not_found">lokasi: {1} ora ditemukan dalam daftar partisi</string>
 		<string name="copy_kernel_log">Salin log kernel ke {1}</string>
+		<string name="copy_logcat">Logcat wis disalin menyang {1}</string>
 		<string name="include_kernel_log">Termasuk log kernel</string>
+		<string name="include_logcat">Kalebu Logcat</string>
 		<string name="sha2_chk">Gunakake SHA2 untuk mencirikan</string>
 		<string name="unable_set_boot_slot">Kesalahan mengganti boot bootloader ke {1}</string>
 		<string name="unmount_sys_install">Unmount sistem sadurunge masang zip</string>
@@ -730,6 +740,7 @@
 		<string name="enable_adb">Aktifkan ADB</string>
 		<string name="enable_fastboot">Aktifkan Fastboot</string>
 		<string name="fastboot_console_msg">Memasuki mode Fastboot...</string>
+		<string name="data_media_fbe_msg">TWRP ora bakal nggawe maneh /data/media ing piranti FBE. Monggo reboot menyang ROM kanggo nggawe /data/media</string>
 		<!-- Android Rescue Party trigger -->
 		<string name="rescue_party0">Memicu Pihak Penyelawast Android! Solusi memungkinkan? Antara:</string>
 		<string name="rescue_party1"> 1. Busak cache, dan/atau</string>
@@ -741,5 +752,28 @@
 		<string name="change_twrp_folder_on_process">Mengganti folder TWRP</string>
 		<string name="change_twrp_folder_after_process">Folder TWRP diganti ke</string>
 		<string name="tw_folder_exists">Jeneng folder sudah ada!</string>
+		<string name="unmap_super_devices">Uculake pemetaan Piranti Super</string>
+		<string name="unmap_super_devices_confirm">Uculake pemetaan kabeh Piranti Super?</string>
+		<string name="unmapping_super_devices">Muculake pemetaan Piranti Super...</string>
+		<string name="unmap_super_devices_complete">Pemetaan kabeh Piranti Super wis dicopot</string>
+		<string name="remove_dynamic_groups_confirm">Uculake pemetaan kabeh Piranti Super?</string>
+		<string name="remove_dynamic_groups">Muculake pemetaan Piranti Super...</string>
+		<string name="remove_dynamic_groups_complete">Pemetaan Piranti Super wis dicopot</string>
+		<string name="mount_vab_partitions">Piranti ing super bisa uga ora bisa dipasang nganti recovery direboot.</string>
+		<string name="merges_snapshots">Gabungake Snapshot</string>
+		<string name="merge_snapshots_confirm">Gabungake Snapshot?</string>
+		<string name="merging_snapshots">Nggabungake Snapshot...</string>
+		<string name="merging_snapshots_complete">Snapshot wis digabungake</string>
+		<string name="restore_pin_password">Pulihake Nalika PIN/Sandi Aktif?</string>
+		<string name="restore_pattern">Pulihake Nalika Pola Aktif?</string>
+		<string name="restore_pin">Pulihake Nalika PIN Aktif?</string>
+		<string name="continue_restore_encrypted">Terusake Pemulihan?</string>
+		<string name="restore_with_pin_password1">PIN/Sandi aktif</string>
+		<string name="restore_with_pin_password2">PIN/Sandi kudune dipateni sadurunge pemulihan</string>
+		<string name="restore_with_pin1">PIN aktif</string>
+		<string name="restore_with_pin2">PIN kudune dipateni sadurunge pemulihan</string>
+		<string name="restore_with_pattern1">Pola aktif</string>
+		<string name="restore_with_pattern2">Pola kudune dipateni sadurunge pemulihan</string>
+		<string name="reboot_after_restore">Sawise boot kapisan, dianjurake reboot Android sapisan maneh.</string>
 	</resources>
 </language>

@@ -154,12 +154,14 @@ jobs:
           test -f "$IMG"
 
           TAG="${{ inputs.build_tag }}"
-          NAME="${TAG}-Unofficial-zircon-NixzKyu"
+          DATE="$(date -u +%Y%m%d)"
+          TW_VERSION="${TAG#TWRP-}"
+          BASE="twrp_${TW_VERSION}-zircon"
           OUT="$GITHUB_WORKSPACE/release_out"
           mkdir -p "$OUT"
 
-          ENF="$OUT/${NAME}-Enforcing-vendor_boot.img"
-          PERM="$OUT/${NAME}-Permissive-vendor_boot.img"
+          ENF="$OUT/${BASE}-Enforcing-${DATE}.img"
+          PERM="$OUT/${BASE}-Permissive-${DATE}.img"
 
           python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" \
             "$IMG" "$ENF" "$PERM" \
