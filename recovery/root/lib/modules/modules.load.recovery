@@ -1,15 +1,5 @@
-bootprof.ko
-mrdump.ko
-aee_aed.ko
-aee_hangdet.ko
-monitor_hang.ko
-mkp.ko
-dbgtop-drm.ko
-irq-dbg.ko
-mtk_sync.ko
+﻿mtk_sync.ko
 mtk_disp_notify.ko
-mtk_printk_ctrl.ko
-log_store.ko
 nvmem_mtk-devinfo.ko
 mtk_wdt.ko
 timer-mediatek.ko
@@ -124,6 +114,7 @@ rt5133-regulator.ko
 rt6160-regulator.ko
 rtc-mt6685.ko
 tee.ko
+miev.ko
 mitee.ko
 mt6375-adc.ko
 mt6375-auxadc.ko
@@ -194,3 +185,9 @@ hwid.ko
 simtray.ko
 mi-memory.ko
 perf_helper.ko
+v4l2-fwnode.ko
+v4l2-async.ko
+mtk_bp_thl.ko
+flashlight.ko
+zircon_lm3644.ko
+haptic.ko

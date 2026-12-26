@@ -43,12 +43,12 @@
 			<text color="%header_color%">
 				<font resource="font_l"/>
 				<placement x="540" y="1590" placement="5"/>
-				<text>Recovery Project %tw_version%</text>
+				<text>%tw_version%</text>
 			</text>
 			<text color="%header_color%">
 				<font resource="font_m"/>
 				<placement x="540" y="1660" placement="5"/>
-				<text>Maintainer: NixzKyu</text>
+				<text>Maintained by NixzKyu</text>
 			</text>
 		</page>
 	</pages>
