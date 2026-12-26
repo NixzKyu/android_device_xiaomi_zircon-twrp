@@ -87,8 +87,6 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl \
     android.hardware.health@2.1-service
 
-# HIDL / VINTF
-PRODUCT_ENFORCE_VINTF_MANIFEST := true
 
 # Keymaster / Keymint / Keystore2
 PRODUCT_PACKAGES += \

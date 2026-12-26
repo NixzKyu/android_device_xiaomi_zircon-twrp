@@ -22,7 +22,7 @@ TWRP 3.7.1 device tree for **Redmi Note 13 Pro+ 5G** (`zircon`, MT6886).
 
 - `vendor_boot` recovery build for zircon (A/B).
 - `res/` contains TWRP twres base (android-12.1 / 3.7.1) with manual UI/lang edits.
-- Custom languages: `id.xml` / `id_ID.xml` (Indonesian), `jv.xml` (Javanese).
+- Fixes `id.xml`(Indonesian), and add`jv.xml` (Javanese).
 - About page includes maintainer info, GitHub link, and credits.
 
 ## Build

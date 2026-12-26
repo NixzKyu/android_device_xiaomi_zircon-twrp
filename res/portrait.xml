@@ -3888,22 +3888,6 @@
 						<action function="page">partsdcardsel</action>
 					</actions>
 				</listitem>
-				<listitem name="{@fix_context_btn=Fix Contexts}">
-					<condition var1="tw_has_data_media" var2="1"/>
-					<action function="page">fixcontexts</action>
-				</listitem>
-				<listitem name="{@inject_twrp_btn=Inject TWRP}">
-					<condition var1="tw_has_injecttwrp" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=reinjecttwrp</action>
-						<action function="set">tw_text1={@inject_twrp_confirm=Re-Inject TWRP?}</action>
-						<action function="set">tw_action_text1={@injecting_twrp=Re-Injecting TWRP...}</action>
-						<action function="set">tw_complete_text1={@inject_twrp_complete=TWRP Injection Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
 				<listitem name="{@install_twrp_ramdisk=Install Recovery Ramdisk}">
 					<conditions>
 						<condition var1="tw_has_boot_slots" var2="1"/>
@@ -3914,24 +3898,6 @@
 						<action function="set">tw_repack_kernel=0</action>
 						<action function="page">repackselect</action>
 					</actions>
-				</listitem>
-				<listitem name="{@reflash_twrp=Flash Current TWRP}">
-					<conditions>
-						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_no_flash_current_twrp" var2="0"/>
-						<condition var1="tw_is_vendor_boot_header_v3" var2="0"/>
-					</conditions>
-					<actions>
-						<action function="set">tw_repack_kernel=0</action>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=reflashtwrp</action>
-						<action function="set">tw_text1={@reflash_twrp_confirm=Flash Current TWRP?}</action>
-						<action function="set">tw_action_text1={@reflashing_twrp=Flashing TWRP...}</action>
-						<action function="set">tw_complete_text1={@reflash_twrp_complete=Done Flashing TWRP}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-						</actions>
 				</listitem>
 				<listitem name="{@install_kernel=Install Kernel}">
 					<conditions>
@@ -3955,26 +3921,6 @@
 						<action function="set">tw_text1={@fix_recovery_loop_confirm=Fix Recovery Bootloop?}</action>
 						<action function="set">tw_action_text1={@fixing_recovery_loop=Fixing Recovery Bootloop...}</action>
 						<action function="set">tw_complete_text1={@fix_recovery_loop_complete=Fix Recovery Bootloop Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-				<listitem name="{@reboot_install_app_hdr=Install TWRP App}">
-					<condition var1="tw_app_install_status" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_appinstall_title={@advanced_hdr=Advanced}</action>
-						<action function="page">installapp</action>
-					</actions>
-				</listitem>
-				<listitem name="{@uninstall_twrp_system_app=Uninstall TWRP App from System}">
-					<condition var1="tw_app_installed_in_system" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=uninstalltwrpsystemapp</action>
-						<action function="set">tw_text1={@uninstall_twrp_system_app_confirm=Uninstall TWRP App from System?}</action>
-						<action function="set">tw_action_text1={@uninstalling_twrp_system_app=Uninstalling TWRP App from System...}</action>
-						<action function="set">tw_complete_text1={@uninstall_twrp_system_app_complete=Uninstall TWRP App from System Complete}</action>
 						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
 						<action function="page">confirm_action</action>
 					</actions>
