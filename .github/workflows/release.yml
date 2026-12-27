@@ -1,14 +1,14 @@
-name: Build & Release TWRP (zircon)
+name: Release TWRP (zircon)
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v3.7.1-zircon-1)"
+        description: "Release tag (for example: v3.7.1-zircon-1)"
         required: true
         type: string
       prerelease:
-        description: "Mark as pre-release"
+        description: "Mark this release as a pre-release"
         required: false
         default: false
         type: boolean
@@ -16,13 +16,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: twrp-release-${{ github.ref }}-${{ inputs.tag }}
+  cancel-in-progress: false
+
 jobs:
-  build-release:
+  build-and-release:
+    name: Build and Publish Release
     runs-on: ubuntu-22.04
     timeout-minutes: 180
 
     steps:
-      - name: Free Runner Disk Space
+      - name: Free disk space
         uses: jlumbroso/free-disk-space@main
         with:
           tool-cache: true
@@ -33,17 +38,17 @@ jobs:
           docker-images: true
           swap-storage: false
 
-      - name: Setup Swap Space
+      - name: Configure swap space
         uses: pierotofy/set-swap-space@master
         with:
           swap-size-gb: 12
 
-      - name: Checkout Device Tree
+      - name: Checkout device tree
         uses: actions/checkout@v4
         with:
           path: device_tree
 
-      - name: Install Build Dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -62,7 +67,7 @@ jobs:
           git config --global user.name "NixzKyu"
           git config --global user.email "nixzkyu@users.noreply.github.com"
 
-      - name: Setup ccache
+      - name: Restore ccache
         uses: actions/cache@v4
         with:
           path: ~/.ccache
@@ -81,14 +86,14 @@ jobs:
           ccache -o temporary_dir="$RUNNER_TEMP/ccache-tmp"
           ccache -z
 
-      - name: Sync TWRP Sources
+      - name: Sync TWRP source
         run: |
           mkdir -p ~/twrp
           cd ~/twrp
           repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c --no-tags --no-clone-bundle --optimized-fetch --prune -j"$(nproc --all)"
 
-      - name: Install Device Tree into TWRP Source
+      - name: Prepare device tree
         run: |
           mkdir -p ~/twrp/device/xiaomi
           rm -rf ~/twrp/device/xiaomi/zircon
@@ -96,7 +101,7 @@ jobs:
           rm -rf ~/twrp/device/xiaomi/zircon/.git ~/twrp/device/xiaomi/zircon/.github
           ls -la ~/twrp/device/xiaomi/zircon
 
-      - name: Compile TWRP vendor_boot.img
+      - name: Build vendor_boot image
         shell: bash
         run: |
           cd ~/twrp
@@ -118,52 +123,99 @@ jobs:
           ccache -s
           cp -a "$CCACHE_DIR/." "$HOME/.ccache/" || true
 
-      - name: Prepare Release Artifacts
+      - name: Prepare release artifacts
         id: artifacts
         shell: bash
         run: |
           set -euo pipefail
           IMG="$HOME/twrp/out/target/product/zircon/vendor_boot.img"
           test -f "$IMG"
+
           TAG="${{ inputs.tag }}"
           DATE="$(date -u +%Y%m%d)"
           OUT="$GITHUB_WORKSPACE/release_out"
           mkdir -p "$OUT"
 
-          ENF="$OUT/twrp-3.7.1-zircon-${TAG}-enforcing-${DATE}.img"
-          PERM="$OUT/twrp-3.7.1-zircon-${TAG}-permissive-${DATE}.img"
-          python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" "$IMG" "$ENF" "$PERM" "bootopt=64S3,32N2,64N2" "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
+          ENFORCING="$OUT/twrp-3.7.1-zircon-${TAG}-enforcing-${DATE}.img"
+          PERMISSIVE="$OUT/twrp-3.7.1-zircon-${TAG}-permissive-${DATE}.img"
+
+          python3 "$GITHUB_WORKSPACE/device_tree/scripts/make_variant_vb.py" \
+            "$IMG" "$ENFORCING" "$PERMISSIVE" \
+            "bootopt=64S3,32N2,64N2" \
+            "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
+
           cd "$OUT"
           sha256sum ./*.img > sha256sums.txt
+
+          {
+            echo "tag=${TAG}"
+            echo "date=${DATE}"
+            echo "enforcing=$(basename "$ENFORCING")"
+            echo "permissive=$(basename "$PERMISSIVE")"
+          } >> "$GITHUB_OUTPUT"
+
           ls -lh
           cat sha256sums.txt
 
-      - name: Publish Release
+      - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          name: TWRP 3.7.1 - zircon (${{ inputs.tag }})
+          name: TWRP 3.7.1 for Redmi Note 13 Pro+ 5G (zircon) — ${{ inputs.tag }}
           prerelease: ${{ inputs.prerelease }}
           generate_release_notes: false
           files: |
             release_out/*.img
             release_out/sha256sums.txt
           body: |
-            TWRP 3.7.1 for Redmi Note 13 Pro+ 5G (zircon)
+            ## TWRP 3.7.1 — Redmi Note 13 Pro+ 5G (`zircon`)
 
-            - A/B vendor_boot (enforcing + permissive)
-            - Android 14-16 / HyperOS 1-3
-            - FBE decrypt (MITEE/keymint) fixed
+            Unofficial TWRP 3.7.1 release for the Redmi Note 13 Pro+ 5G (`zircon`).
 
-            Flash to active `vendor_boot` slot:
+            ### Build Information
+            - **Device:** Redmi Note 13 Pro+ 5G (`zircon`)
+            - **SoC:** MediaTek Dimensity 7200-Ultra (MT6886)
+            - **TWRP version:** 3.7.1 (Android 12.1 base)
+            - **Image type:** `vendor_boot` (A/B, header v4)
+            - **Build variants:** Enforcing / Permissive
+            - **Source:** ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}
+
+            ### Downloads
+            - **Enforcing:** `${{ steps.artifacts.outputs.enforcing }}`
+            - **Permissive:** `${{ steps.artifacts.outputs.permissive }}`
+            - **Checksums:** `sha256sums.txt`
+
+            ### Installation
+            > Back up important data before flashing. Unlocking the bootloader and flashing custom images may wipe data.
+
+            Flash the image to the active `vendor_boot` slot:
+
             ```sh
             fastboot flash vendor_boot <image>.img
+            fastboot reboot recovery
             ```
 
-      - name: Upload Failure Logs
+            To test without flashing permanently:
+
+            ```sh
+            fastboot boot <image>.img
+            ```
+
+            ### Notes
+            - This build is intended for `zircon` only.
+            - Use the **Permissive** variant if SELinux-related issues prevent normal operation.
+            - Data decryption support is included, but actual decryption behavior may vary depending on ROM, firmware, and device state.
+            - If you encounter boot or decryption issues, please provide a `recovery.log` or logcat when reporting.
+
+            ### Credits
+            - [NixzKyu](https://github.com/NixzKyu) — maintainer
+            - [mominqimiang](https://github.com/mominqimiang/device_xiaomi_zircon_twrp) — base tree
+            - [TeamWin](https://twrp.me) — TWRP
+
+      - name: Upload failure logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: TWRP-zircon-failure-logs
+          name: TWRP-zircon-release-failure-logs
           path: compile_output.log
           if-no-files-found: ignore

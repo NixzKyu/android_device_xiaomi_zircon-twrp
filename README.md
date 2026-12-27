@@ -1,33 +1,48 @@
-# TWRP Device Tree - Redmi Note 13 Pro+ 5G (zircon)
+# TWRP Device Tree for Redmi Note 13 Pro+ 5G (zircon)
 
-TWRP 3.7.1 device tree for **Redmi Note 13 Pro+ 5G** (`zircon`, MT6886).
+TWRP 3.7.1 device tree for the **Redmi Note 13 Pro+ 5G** (`zircon`, MT6886).
 
 - Maintainer: [NixzKyu](https://github.com/NixzKyu)
-- Version: TWRP 3.7.1
+- TWRP version: 3.7.1
 - Build target: `twrp_zircon-eng` (`vendorbootimage`)
 - Base tree: [mominqimiang](https://github.com/mominqimiang/device_xiaomi_zircon_twrp)
 
-## Device
+## Device Specifications
 
 | Property | Value |
 |---|---|
 | Device | Redmi Note 13 Pro+ 5G (`zircon`) |
 | SoC | MediaTek Dimensity 7200-Ultra (MT6886) |
-| Display | 1220x2712 |
-| Slot | A/B, virtual A/B |
-| Recovery | `vendor_boot` (v4), no separate recovery partition |
-| FS | dynamic partitions / super (erofs) |
+| Display | 1220 x 2712, 120 Hz |
+| Slot layout | A/B, Virtual A/B |
+| Recovery | `vendor_boot` (header v4), no dedicated recovery partition |
+| Filesystem | Dynamic partitions / super (erofs) |
+| Encryption | FBE v2 (metadata encryption), MITEE/keymint |
 
-## What's in this tree
+## Recovery Details
 
-- `vendor_boot` recovery build for zircon (A/B).
-- `res/` contains TWRP twres base (android-12.1 / 3.7.1) with manual UI/lang edits.
-- Fixes `id.xml`(Indonesian), and add`jv.xml` (Javanese).
-- About page includes maintainer info, GitHub link, and credits.
+- **Recovery type:** Vendor boot ramdisk recovery (`vendor_boot`).
+- **Decryption:** FBE metadata decryption support is included (MITEE/keymint/gatekeeper). Decryption depends on ROM, firmware, and build; if decryption fails, use the permissive build or flash/backup from fastboot.
+- **Fastbootd:** Included.
+- **ADB / MTP / OTG:** Supported by TWRP (device/ROM dependent).
+- **Theme/UI:** Portrait HDPI theme (`res/` / `twres`) based on TWRP 3.7.1 (Android 12.1), with custom layout adjustments for the 1220 x 2712 panel.
+- **Languages:** Includes standard TWRP languages plus Indonesian (`id.xml`) fixes and Javanese (`jv.xml`).
+
+## Features
+
+- A/B and Virtual A/B slot handling
+- Dynamic partition (super) support
+- Fastbootd
+- ADB sideload
+- Backup and restore
+- File manager and terminal
+- NTFS/exFAT/F2FS/ext4 support
+- Logcat/logd for debugging
 
 ## Build
 
 ```bash
+. build/envsetup.sh
 lunch twrp_zircon-eng
 mka vendorbootimage
 ```
@@ -38,30 +53,29 @@ Output:
 out/target/product/zircon/vendor_boot.img
 ```
 
-## GitHub Actions
-
-Workflow: `.github/workflows/build_twrp.yml`
-
-It only builds and uploads artifacts (no auto release):
-- `*-Enforcing-vendor_boot.img`
-- `*-Permissive-vendor_boot.img`
-- `sha256sums.txt`
-
 ## Flash
+
+> Unlocking the bootloader and flashing images can wipe data. Back up important data before proceeding.
 
 ```bash
 fastboot flash vendor_boot vendor_boot.img
 fastboot reboot recovery
 ```
 
+If needed, boot temporarily first:
+
+```bash
+fastboot boot vendor_boot.img
+```
+
 ## Notes
 
-- For `zircon` only. Don't flash this on other devices.
-- Unlocking/flashing can wipe data. Back up first.
-- Decryption may or may not work depending on ROM/firmware/build.
+- This tree is for `zircon` only. Do not flash it on other devices.
+- Use the **Permissive** build if SELinux causes issues during troubleshooting.
+- If the device gets stuck during decryption/boot, collect `recovery.log` or logcat for debugging.
 
 ## Credits
 
-- [NixzKyu](https://github.com/NixzKyu)
+- [NixzKyu](https://github.com/NixzKyu) (maintainer)
 - [mominqimiang](https://github.com/mominqimiang/device_xiaomi_zircon_twrp) (base tree)
-- [TeamWin](https://github.com/TeamWin)
+- [TeamWin](https://github.com/TeamWin/android_bootable_recovery) (TWRP)

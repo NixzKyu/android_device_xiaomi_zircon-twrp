@@ -150,6 +150,8 @@ TW_BATTERY_SYSFS_WAIT_SECONDS := 6
 TW_BACKUP_EXCLUSIONS := /data/fonts
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_PREPARE_DATA_MEDIA_EARLY := true
+# Prevent TWRP calling/checking additional fstab
+TW_SKIP_ADDITIONAL_FSTAB := true
 
 # Fastbootd & Tools
 TW_INCLUDE_FASTBOOTD := true
