@@ -32,3 +32,6 @@ on post-fs
     start tee-supplicant
     setprop vendor.teefs_state ready
     setprop ro.hardware.gatekeeper mitee
+    start vendor.keymint-mitee
+    start vendor.gatekeeper-1-0
+    exec u:r:recovery:s0 root root -- /system/bin/wait_crypto_ready.sh
