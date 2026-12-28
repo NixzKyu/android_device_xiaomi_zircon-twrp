@@ -3949,6 +3949,9 @@
 						<action function="page">confirm_action</action>
 					</actions>
 				</listitem>
+				<listitem name="About &amp; Credits">
+					<action function="page">about_maintainer</action>
+				</listitem>
 			</listbox>
 
 			<action>
@@ -3959,13 +3962,8 @@
 			<action>
 				<touch key="back"/>
 				<action function="page">main</action>
-    			</action>
-    		<button style="main_button">
-                <placement x="%col1_x%" y="%row4_y%"/>
-                <text>About &amp; Credits</text>
-                <action function="page">about_maintainer</action>
-            </button>
-        </page>
+			</action>
+		</page>
 
 		<page name="partsdcardsel">
 			<template name="page"/>

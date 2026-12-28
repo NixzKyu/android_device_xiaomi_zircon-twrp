@@ -118,6 +118,6 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
 # Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
+# Exclude user 999 (XSpace) from TWRP
 PRODUCT_PROPERTY_OVERRIDES += \
-    # Exclude user 999(XSpace) from TWRP
     twrp.user.999.decrypt=0
