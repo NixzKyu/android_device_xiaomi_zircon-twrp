@@ -121,3 +121,8 @@ PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 # Exclude user 999 (XSpace) from TWRP
 PRODUCT_PROPERTY_OVERRIDES += \
     twrp.user.999.decrypt=0
+
+# Custom TWRP Theme from res/
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/res,$(TARGET_COPY_OUT_RECOVERY)/root/twres)
+    

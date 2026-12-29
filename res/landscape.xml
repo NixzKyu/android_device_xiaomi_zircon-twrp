@@ -4276,7 +4276,7 @@
 			</button>
 
 			<button style="main_button_half_width">
-edi				<conditions>
+				<conditions>
 					<condition var1="tw_include_nano" var2="1"/>
 					<condition var1="tw_fm_isfolder" var2="0"/>
 				</conditions>

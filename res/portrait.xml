@@ -1759,7 +1759,7 @@
 				<action function="page">decrypt_users</action>
 			</button>
 
-			<slider>>
+			<slider>
 				<text>{@multiuser_warning_accept=Continue Anyway}</text>
 				<actions>
 					<action function="set">tw_multiuser_warning_accepted=1</action>

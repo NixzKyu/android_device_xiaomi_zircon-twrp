@@ -115,6 +115,7 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_SCREEN_HEIGHT := 2712
 TARGET_SCREEN_WIDTH := 1220
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+TW_NO_SCREEN_BLANK := true
 
 # Recovery (vendor_boot ramdisk)
 TARGET_NO_RECOVERY := true
@@ -146,8 +147,8 @@ TW_EXTRA_LANGUAGES := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone47/temp"
 TARGET_USE_CUSTOM_LUN_FILE_PATH := /config/usb_gadget/g1/functions/mass_storage.usb0/lun.%d/file
-TW_BATTERY_SYSFS_WAIT_SECONDS := 6
-TW_BACKUP_EXCLUSIONS := /data/fonts
+TW_BATTERY_SYSFS_WAIT_SECONDS := 2
+TW_BACKUP_EXCLUSIONS := /data/fonts,/data/user/999,/data/user_de/999,/data/media/999,/data/data/com.android.providers.media.module,/data/cache
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
 TW_PREPARE_DATA_MEDIA_EARLY := true
 # Prevent TWRP calling/checking additional fstab
