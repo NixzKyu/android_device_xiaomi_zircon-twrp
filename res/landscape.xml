@@ -1298,7 +1298,7 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row9_y" w="%content_width%" h="input_line_width"/>
+				<placement x="%col1_x_left%" y="%row9_y%" w="%content_width%" h="input_line_width"/>
 			</fill>
 
 			<template name="keyboardtemplate"/>
@@ -1688,7 +1688,7 @@
 			</text>
 
 			<fill color="%fileselector_linecolor%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_half_width%" h="input_line_width"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_half_width%" h="input_line_width"/>
 			</fill>
 
 			<button>
@@ -1733,7 +1733,7 @@
 			</text>
 
 			<fill color="%fileselector_linecolor%">
-				<placement x="%col1_x_right%" y="row4_y" w="%content_half_width%" h="input_line_width"/>
+				<placement x="%col1_x_right%" y="%row4_y%" w="%content_half_width%" h="input_line_width"/>
 			</fill>
 
 			<button>
@@ -1889,12 +1889,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_half_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_half_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_fileexists" var2="1"/>
-				<placement x="%col1_x_left%" y="row4_y" w="%content_half_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_half_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -1964,12 +1964,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_right%" y="row4_y" w="%content_half_width%" h="input_line_width"/>
+				<placement x="%col1_x_right%" y="%row4_y%" w="%content_half_width%" h="input_line_width"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_password_not_match" var2="1"/>
-				<placement x="%col1_x_right%" y="row4_y" w="%content_half_width%" h="input_line_width"/>
+				<placement x="%col1_x_right%" y="%row4_y%" w="%content_half_width%" h="input_line_width"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -2031,7 +2031,7 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_right%" y="row4_y" w="%content_half_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_right%" y="%row4_y%" w="%content_half_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m">
@@ -2332,12 +2332,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_password_fail" var2="1"/>
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -2453,7 +2453,7 @@
 			</text>
 
 			<fill color="%fileselector_linecolor%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width"/>
 			</fill>
 
 			<button>
@@ -2558,12 +2558,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_fileexists" var2="1"/>
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -4461,7 +4461,7 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<button style="main_button_half_width_low">
@@ -4516,7 +4516,7 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<button style="main_button_half_width_low">
@@ -4570,7 +4570,7 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<button style="main_button_half_width_low">
@@ -4741,12 +4741,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_password_fail" var2="1"/>
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -4873,12 +4873,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_password_fail" var2="1"/>
-				<placement x="%col1_x_left%" y="row5_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row5_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">
@@ -5465,7 +5465,7 @@
 			</fill>
 
 			<fill color="%background_color%">
-				<placement x="%col2_x_left%" y="row4_y" w="%dialog_width%" h="%dialog_height%"/>
+				<placement x="%col2_x_left%" y="%row4_y%" w="%dialog_width%" h="%dialog_height%"/>
 			</fill>
 
 			<partitionlist style="partitionlist_storage">
@@ -5659,7 +5659,7 @@
 			</fill>
 
 			<fill color="%background_color%">
-				<placement x="%col2_x_left%" y="row4_y" w="%dialog_width%" h="%dialog_height%"/>
+				<placement x="%col2_x_left%" y="%row4_y%" w="%dialog_width%" h="%dialog_height%"/>
 			</fill>
 
 			<listbox>
@@ -5926,12 +5926,12 @@
 			</input>
 
 			<fill color="%accent_color%">
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<fill color="%text_fail_color%">
 				<condition var1="tw_fileexists" var2="1"/>
-				<placement x="%col1_x_left%" y="row4_y" w="%content_width%" h="input_line_width" placement="1"/>
+				<placement x="%col1_x_left%" y="%row4_y%" w="%content_width%" h="input_line_width" placement="1"/>
 			</fill>
 
 			<text style="text_m_fail">

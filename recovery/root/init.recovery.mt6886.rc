@@ -159,6 +159,9 @@ on property:twrp.modules.loaded=true
     chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/gain
     rm /sys/class/leds/vibrator
     symlink /sys/bus/i2c/drivers/awinic_haptic/0-005a /sys/class/leds/vibrator
+    exec u:r:recovery:s0 root root -- /system/bin/sh -c "if [ ! -f /system/lib64/libc++_a15.so ]; then for p in /vendor/lib64/libc++_a15.so /system_ext/lib64/libc++_a15.so /apex/com.android.runtime/lib64/bionic/libc++.so; do [ -f \"\$p\" ] && cp \"\$p\" /system/lib64/libc++_a15.so && break; done; fi"
+    start vibratorfeature-hal-service
 
 on boot
     start vendor.health-default
+    start vibratorfeature-hal-service

@@ -81,11 +81,11 @@ PRODUCT_PACKAGES_DEBUG += \
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# DRM / Health
-PRODUCT_PACKAGES += \
-    android.hardware.drm@1.4 \
-    android.hardware.health@2.1-impl \
-    android.hardware.health@2.1-service
+# DRM / Health (prebuilt binaries included in recovery/root)
+# PRODUCT_PACKAGES += \
+#     android.hardware.drm@1.4 \
+#     android.hardware.health@2.1-impl \
+#     android.hardware.health@2.1-service
 
 
 # Keymaster / Keymint / Keystore2
@@ -115,14 +115,19 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/libion.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/libxml2.so
 
+# Additional recovery prebuilts
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/recovery/root/system/lib64/libc++_a15.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libc++_a15.so
+
+# Theme (source in res/, copied into recovery ramdisk at build)
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/res,$(TARGET_COPY_OUT_RECOVERY)/root/twres)
+
 # Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
-# Exclude user 999 (XSpace) from TWRP
-PRODUCT_PROPERTY_OVERRIDES += \
-    twrp.user.999.decrypt=0
-
 # Custom TWRP Theme from res/
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/res,$(TARGET_COPY_OUT_RECOVERY)/root/twres)
-    
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/res,$(TARGET_COPY_OUT_RECOVERY)/root/twres) \
+    $(LOCAL_PATH)/recovery/root/vendor_file_contexts:$(TARGET_COPY_OUT_RECOVERY)/root/vendor_file_contexts \
+    $(LOCAL_PATH)/recovery/root/odm_file_contexts:$(TARGET_COPY_OUT_RECOVERY)/root/odm_file_contexts

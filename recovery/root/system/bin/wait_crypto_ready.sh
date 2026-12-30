@@ -1,9 +1,9 @@
 #!/system/bin/sh
-# Wait for MITEE keymint to register before TWRP starts metadata decrypt.
+# Wait briefly for MITEE keymint to register before metadata decrypt.
 i=0
-while [ "$(getprop init.svc.vendor.keymint-mitee)" != "running" ] && [ "$i" -lt 50 ]; do
+while [ "$(getprop init.svc.vendor.keymint-mitee)" != "running" ] && [ "$i" -lt 20 ]; do
     sleep 0.1
     i=$((i + 1))
 done
-sleep 1
+[ "$(getprop init.svc.vendor.keymint-mitee)" = "running" ] && sleep 0.3
 exit 0
