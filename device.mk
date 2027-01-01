@@ -125,9 +125,3 @@ PRODUCT_COPY_FILES += \
 
 # Soong Namespaces
 PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
-
-# Custom TWRP Theme from res/
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/res,$(TARGET_COPY_OUT_RECOVERY)/root/twres) \
-    $(LOCAL_PATH)/recovery/root/vendor_file_contexts:$(TARGET_COPY_OUT_RECOVERY)/root/vendor_file_contexts \
-    $(LOCAL_PATH)/recovery/root/odm_file_contexts:$(TARGET_COPY_OUT_RECOVERY)/root/odm_file_contexts
